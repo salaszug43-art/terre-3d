@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #03050c;
+  color: #e8eefc;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+.panel {
+  position: fixed;
+  z-index: 10;
+  background: rgba(10, 16, 32, 0.78);
+  border: 1px solid rgba(120, 170, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hidden {
+  display: none;
+}
+
+#hud {
+  top: 14px;
+  left: 14px;
+  width: 290px;
+  pointer-events: none;
+}
+
+#hud h1 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+#hud hr {
+  border: 0;
+  border-top: 1px solid rgba(120, 170, 255, 0.2);
+  margin: 8px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row span {
+  color: #9fb2d6;
+}
+
+.row b {
+  text-align: right;
+  font-weight: 600;
+}
+
+.muted {
+  color: #9fb2d6;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dot.red {
+  background: #ff2e63;
+  box-shadow: 0 0 8px #ff2e63;
+}
+
+#info {
+  left: 14px;
+  bottom: 110px;
+  width: 320px;
+  max-height: calc(100vh - 480px);
+  min-height: 120px;
+  overflow-y: auto;
+}
+
+#info h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#info p {
+  margin: 10px 0 0;
+  color: #c9d6ef;
+}
+
+#info .row {
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(120, 170, 255, 0.08);
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: 0;
+  color: #e8eefc;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#help {
+  left: 14px;
+  bottom: 14px;
+  font-size: 12px;
+  color: #c9d6ef;
+  pointer-events: none;
+}
+
+.layer-label {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 3px 8px;
+  margin-left: 4px;
+  border-radius: 6px;
+  background: rgba(10, 16, 32, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.layer-label:hover {
+  background: rgba(40, 70, 130, 0.85);
+}
+
+.layer-label b {
+  display: block;
+  font-size: 13px;
+}
+
+.layer-label span {
+  color: #b9c8e6;
+}
+
+.lil-gui.root {
+  --width: 290px;
+  z-index: 20;
+}
+
+#to-lab {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  color: #fff;
+  background: #1f6fd1;
+  border: 1px solid #6fb4ff;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(31, 111, 209, 0.4);
+}
+
+#to-lab:hover {
+  background: #2b82ee;
+}
+
+#gravity-chart {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 12;
+  width: 280px;
+  padding: 8px 8px 4px;
+  background: rgba(10, 16, 32, 0.78);
+  border: 1px solid rgba(120, 170, 255, 0.25);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+#gravity-chart canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gc-title {
+  font-size: 12px;
+  color: #9fd8ff;
+  margin: 0 4px 2px;
+}
+
+@media (max-width: 800px) {
+  #hud {
+    top: 52px;
+    left: 8px;
+    width: min(210px, 62vw);
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  #hud h1 {
+    font-size: 14px;
+  }
+
+  #info {
+    left: 8px;
+    bottom: 64px;
+    width: min(240px, 78vw);
+    max-height: 26vh;
+    font-size: 12px;
+  }
+
+  #help {
+    left: 8px;
+    right: 164px;
+    bottom: 8px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  #to-lab {
+    top: 8px;
+    left: 8px;
+    transform: none;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  #gravity-chart {
+    width: 150px;
+    right: 8px;
+    bottom: 8px;
+    padding: 4px;
+  }
+
+  .gc-title {
+    font-size: 10px;
+  }
+
+  .lil-gui.root {
+    --width: 168px;
+    font-size: 11px;
+  }
+
+  .layer-label {
+    font-size: 10px;
+  }
+}

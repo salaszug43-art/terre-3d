@@ -1,0 +1,19 @@
+{
+  "name": "terre-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Simulation 3D des couches de la Terre (Three.js + Vite) : noyau interne, noyau externe, manteau, croute, ocean, atmosphere, gravite et collisions.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lil-gui": "^0.20.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
